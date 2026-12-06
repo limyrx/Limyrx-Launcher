@@ -1,0 +1,9 @@
+/* Tailwind v4 utilities only — the launcher's own styles.css supplies the
+   base styles, so preflight is intentionally not imported here. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* The launcher is a dark UI: let the source's `dark:` utilities apply here
+   regardless of the operating system's colour scheme. */
+@custom-variant dark (&:where(.dark, .dark *));

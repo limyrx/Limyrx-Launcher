@@ -1,0 +1,45 @@
+appId: dev.limyrx.launcher
+productName: Limyrx Launcher
+copyright: Copyright © Limyrx
+
+directories:
+  output: dist
+  buildResources: resources
+
+files:
+  - out/**/*
+  - package.json
+
+win:
+  icon: resources/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  artifactName: Limyrx-Launcher-${version}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Limyrx Launcher
+
+portable:
+  artifactName: Limyrx-Launcher-${version}-portable.exe
+
+linux:
+  icon: resources/icon.png
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: tar.gz
+      arch: [x64]
+  category: Game
+
+mac:
+  icon: resources/icon.png
+  target:
+    - target: zip
+      arch: [x64, arm64]
