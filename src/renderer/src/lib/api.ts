@@ -217,7 +217,7 @@ function createPreviewApi(): LimyrxApi {
         totalMemoryMb: 16_384,
         platform: 'preview',
         arch: 'x64',
-        appVersion: '1.0.278-preview'
+        appVersion: '1.0.279-preview'
       }
     },
 
