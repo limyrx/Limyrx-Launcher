@@ -29,6 +29,7 @@ import { loadSettings, saveSettings } from './config'
 import { dataDir, defaultGameDir, defaultMemoryMb, logsDir } from './paths'
 import { ensureInstalled, readInstalled } from './install'
 import { ensureJava, detectJava } from './java'
+import { mirrorGameDataAfterExit, prepareGameDataBeforeLaunch } from './mcDataSync'
 import { downloadFile } from './net'
 import { fetchLauncherUpdate, fetchUpdate } from './update'
 
@@ -85,10 +86,14 @@ export class LauncherService extends EventEmitter {
   private loginAbort: AbortController | null = null
   private launchAbort: AbortController | null = null
   private gameProcess: ChildProcess | null = null
+  private activeGameSession: { gameDir: string; account: Account } | null = null
 
   constructor() {
     super()
     app.on('before-quit', async (event) => {
+      if (this.activeGameSession) {
+        mirrorGameDataAfterExit(this.activeGameSession.gameDir, this.activeGameSession.account)
+      }
       // Windows cannot replace a running executable; swap the queued update
       // right before quitting, then exit so the new build can start.
       const pending = this.pendingLauncherUpdate
@@ -342,6 +347,8 @@ export class LauncherService extends EventEmitter {
       const settings = this.state.settings
       const extraJVMArgs = settings.jvmArgs.trim() ? settings.jvmArgs.trim().split(/\s+/) : undefined
 
+      prepareGameDataBeforeLaunch(settings.gameDir, account)
+
       const child = await launch({
         gamePath: settings.gameDir,
         resourcePath: settings.gameDir,
@@ -361,6 +368,7 @@ export class LauncherService extends EventEmitter {
       })
 
       this.gameProcess = child
+      this.activeGameSession = { gameDir: settings.gameDir, account }
       this.watchProcess(child)
       this.setProgress({
         phase: 'launching',
@@ -413,6 +421,10 @@ export class LauncherService extends EventEmitter {
     })
 
     watcher.on('minecraft-exit', (event) => {
+      if (this.activeGameSession) {
+        mirrorGameDataAfterExit(this.activeGameSession.gameDir, this.activeGameSession.account)
+        this.activeGameSession = null
+      }
       this.setState({
         running: false,
         progress: {
@@ -427,6 +439,10 @@ export class LauncherService extends EventEmitter {
     })
 
     watcher.on('error', (error) => {
+      if (this.activeGameSession) {
+        mirrorGameDataAfterExit(this.activeGameSession.gameDir, this.activeGameSession.account)
+        this.activeGameSession = null
+      }
       this.setState({
         running: false,
         progress: { phase: 'error', message: 'Minecraft failed to start', percent: null, detail: errorMessage(error) }
