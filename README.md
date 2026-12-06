@@ -42,8 +42,8 @@ npm run dist:linux           # AppImage + tar.gz
 npm run dist:mac
 ```
 
-Packaged output goes to `launcher/dist`. On Linux use `Limyrx Launcher-1.0.280.AppImage` or
-`dist/linux-unpacked/limyrx-launcher`; on Windows use `Limyrx-Launcher-1.0.280-portable.exe`.
+Packaged output goes to `launcher/dist`. On Linux use `Limyrx Launcher-1.0.281.AppImage` or
+`dist/linux-unpacked/limyrx-launcher`; on Windows use `Limyrx-Launcher-1.0.281-portable.exe`.
 Cross-building the NSIS installer from Linux needs Wine; the portable build does not.
 
 ## Notes

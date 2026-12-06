@@ -1,7 +1,7 @@
 {
   "name": "limyrx-launcher",
   "productName": "Limyrx Launcher",
-  "version": "1.0.280",
+  "version": "1.0.281",
   "description": "Official desktop launcher for the Limyrx Minecraft client",
   "main": "out/main/index.js",
   "type": "module",
