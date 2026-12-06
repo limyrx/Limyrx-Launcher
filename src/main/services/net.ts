@@ -5,7 +5,7 @@ import path from 'node:path'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 
-export const USER_AGENT = 'LimyrxLauncher/1.0.279 (+https://limyrx.dev)'
+export const USER_AGENT = 'LimyrxLauncher/1.0.280 (+https://limyrx.dev)'
 
 export class HttpError extends Error {
   constructor(
